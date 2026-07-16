@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KEVCODE_CADEMY — Learn to build software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============ LANDING / MARKETING SITE ============ -->
+<div id="view-landing" class="view">
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="logo" onclick="Router.go('landing')">
+        <div class="logo-mark"><i data-lucide="terminal"></i></div>
+        <span class="logo-text">KEVCODE<span class="accent">_</span>CADEMY</span>
+      </div>
+      <div class="nav-links">
+        <a href="#courses">Courses</a>
+        <a href="#tutor">AI Tutor</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" onclick="Router.go('login')">Log in</button>
+        <button class="btn btn-primary" onclick="Router.go('register')">Get started <i data-lucide="arrow-right" size="15"></i></button>
+      </div>
+      <button class="nav-toggle" id="navToggle"><i data-lucide="menu"></i></button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="#courses">Courses</a>
+      <a href="#tutor">AI Tutor</a>
+      <a href="#pricing">Pricing</a>
+      <button class="btn btn-secondary" onclick="Router.go('login')">Log in</button>
+      <button class="btn btn-primary" onclick="Router.go('register')">Get started</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="prompt">run career --transform</p>
+      <h1 class="hero-title">Learn to build software.<br>Not just <span class="accent">watch</span> it built.</h1>
+      <p class="hero-desc">Practical, project-based software engineering training with an AI tutor that actually knows your curriculum — built for learners, career changers, and teams across Africa.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="Router.go('register')">Start learning free <i data-lucide="arrow-right" size="16"></i></button>
+        <button class="btn btn-secondary" onclick="Router.go('courses-preview')">Browse courses</button>
+      </div>
+      <div class="hero-stats">
+        <div><i data-lucide="users" size="16"></i> 4,200+ learners</div>
+        <div><i data-lucide="award" size="16"></i> Verified certificates</div>
+      </div>
+    </div>
+
+    <div class="terminal-window">
+      <div class="terminal-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="terminal-label">student@kevcode:~</span>
+      </div>
+      <div class="terminal-body" id="terminalDemo"></div>
+    </div>
+  </section>
+
+  <section class="section" id="tutor">
+    <p class="prompt">ls ./why-kevcode</p>
+    <h2 class="section-title">Built around how people actually learn to code</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <i data-lucide="bot" class="card-icon"></i>
+        <h3>AI tutor, grounded in your courses</h3>
+        <p>Ask questions and get answers pulled from the actual lesson content — not generic internet trivia.</p>
+      </div>
+      <div class="card">
+        <i data-lucide="code-2" class="card-icon"></i>
+        <h3>Write real code, in the browser</h3>
+        <p>Every course ships with an in-browser playground so you practice as you learn, not after.</p>
+      </div>
+      <div class="card">
+        <i data-lucide="award" class="card-icon"></i>
+        <h3>Certificates that verify</h3>
+        <p>Every certificate has a QR code and a verification page — provable, not just decorative.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="courses">
+    <p class="prompt">ls ./courses</p>
+    <h2 class="section-title">Start with a course, finish with a project</h2>
+    <div class="grid grid-2" id="landingCourseGrid"></div>
+  </section>
+
+  <section class="section" id="pricing">
+    <p class="prompt">cat ./pricing.json</p>
+    <h2 class="section-title">Simple pricing</h2>
+    <div class="grid grid-3">
+      <div class="card pricing-card">
+        <h3>Free</h3>
+        <div class="price">KSh 0</div>
+        <ul class="feature-list">
+          <li><i data-lucide="check" size="14"></i> 1 course at a time</li>
+          <li><i data-lucide="check" size="14"></i> Community access</li>
+          <li><i data-lucide="check" size="14"></i> Limited AI tutor</li>
+        </ul>
+        <button class="btn btn-secondary btn-block" onclick="Router.go('register')">Choose Free</button>
+      </div>
+      <div class="card pricing-card highlight">
+        <h3>Pro</h3>
+        <div class="price accent">KSh 1,500/mo</div>
+        <ul class="feature-list">
+          <li><i data-lucide="check" size="14"></i> All courses</li>
+          <li><i data-lucide="check" size="14"></i> Unlimited AI tutor</li>
+          <li><i data-lucide="check" size="14"></i> Certificates</li>
+          <li><i data-lucide="check" size="14"></i> Coding playground</li>
+        </ul>
+        <button class="btn btn-primary btn-block" onclick="Router.go('register')">Choose Pro</button>
+      </div>
+      <div class="card pricing-card">
+        <h3>Team</h3>
+        <div class="price">Custom</div>
+        <ul class="feature-list">
+          <li><i data-lucide="check" size="14"></i> Bulk seats</li>
+          <li><i data-lucide="check" size="14"></i> Progress reports</li>
+          <li><i data-lucide="check" size="14"></i> Dedicated support</li>
+        </ul>
+        <button class="btn btn-secondary btn-block" onclick="Router.go('register')">Choose Team</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="logo">
+        <div class="logo-mark small"><i data-lucide="terminal" size="14"></i></div>
+        <span class="logo-text small">KEVCODE<span class="accent">_</span>CADEMY</span>
+      </div>
+      <p class="footer-note">© 2026 KEVCODE_CADEMY · Founder: Kevin Korir</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ AUTH ============ -->
+<div id="view-auth" class="view" style="display:none">
+  <div class="auth-wrap">
+    <div class="logo center-logo">
+      <div class="logo-mark"><i data-lucide="terminal"></i></div>
+      <span class="logo-text">KEVCODE<span class="accent">_</span>CADEMY</span>
+    </div>
+    <div class="auth-card card">
+      <p class="prompt" id="authPrompt">auth --login</p>
+      <h2 id="authTitle">Welcome back</h2>
+      <form id="authForm">
+        <div class="field" id="nameField" style="display:none">
+          <label>full_name</label>
+          <input type="text" id="authName" placeholder="Jane Wanjiru" />
+        </div>
+        <div class="field">
+          <label>email</label>
+          <input type="email" id="authEmail" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label>password</label>
+          <input type="password" id="authPassword" placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="authSubmit">Log in <i data-lucide="arrow-right" size="15"></i></button>
+      </form>
+      <p class="auth-switch" id="authSwitch"></p>
+    </div>
+    <button class="back-link" onclick="Router.go('landing')">← back to site</button>
+  </div>
+</div>
+
+<!-- ============ APP SHELL (authenticated) ============ -->
+<div id="view-app" class="view app-shell" style="display:none">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark small"><i data-lucide="terminal" size="14"></i></div>
+      <span class="logo-text small">KEVCODE<span class="accent">_</span>CADEMY</span>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav">
+      <button data-view="dashboard"><i data-lucide="trending-up" size="17"></i> Dashboard</button>
+      <button data-view="courses"><i data-lucide="book-open" size="17"></i> Courses</button>
+      <button data-view="tutor"><i data-lucide="bot" size="17"></i> AI Tutor</button>
+      <button data-view="playground"><i data-lucide="code-2" size="17"></i> Playground</button>
+      <button data-view="certificates"><i data-lucide="award" size="17"></i> Certificates</button>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-row">
+        <div class="user-avatar" id="userAvatar"></div>
+        <div class="user-info">
+          <p class="user-name" id="userName"></p>
+          <p class="user-email" id="userEmail"></p>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="App.logout()"><i data-lucide="log-out" size="15"></i> Log out</button>
+    </div>
+  </aside>
+
+  <main class="main-content" id="mainContent"></main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+// KEVCODE_CADEMY — core data model
+// Run `npx prisma migrate dev --name init` after setting DATABASE_URL in .env
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  INSTRUCTOR
+  ORG_ADMIN
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum LessonType {
+  VIDEO
+  TEXT
+  PDF
+  INTERACTIVE
+}
+
+enum PaymentProvider {
+  STRIPE
+  MPESA
+  PAYPAL
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  passwordHash  String
+  name          String
+  role          Role     @default(STUDENT)
+  emailVerified Boolean  @default(false)
+  otpCode       String?
+  otpExpiresAt  DateTime?
+  organizationId String?
+  organization  Organization? @relation(fields: [organizationId], references: [id])
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  coursesTaught  Course[]        @relation("InstructorCourses")
+  enrollments    Enrollment[]
+  payments       Payment[]
+  certificates   Certificate[]
+  aiConversations AIConversation[]
+  quizAttempts   QuizAttempt[]
+}
+
+model Organization {
+  id            String   @id @default(uuid())
+  name          String
+  seatsPurchased Int     @default(0)
+  createdAt     DateTime @default(now())
+  members       User[]
+}
+
+model Course {
+  id          String   @id @default(uuid())
+  title       String
+  slug        String   @unique
+  description String
+  price       Int      // in cents/lowest denomination
+  currency    String   @default("KES")
+  category    String
+  level       String
+  instructorId String?
+  instructor  User?    @relation("InstructorCourses", fields: [instructorId], references: [id])
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  modules      Module[]
+  enrollments  Enrollment[]
+  certificates Certificate[]
+  quizzes      Quiz[]
+}
+
+model Module {
+  id       String  @id @default(uuid())
+  courseId String
+  course   Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title    String
+  order    Int
+
+  lessons Lesson[]
+}
+
+model Lesson {
+  id         String     @id @default(uuid())
+  moduleId   String
+  module     Module     @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  title      String
+  type       LessonType @default(TEXT)
+  contentUrl String?
+  content    String?
+  order      Int
+  minutes    Int        @default(10)
+
+  completions LessonCompletion[]
+}
+
+model Enrollment {
+  id           String           @id @default(uuid())
+  userId       String
+  user         User             @relation(fields: [userId], references: [id])
+  courseId     String
+  course       Course           @relation(fields: [courseId], references: [id])
+  status       EnrollmentStatus @default(ACTIVE)
+  progressPct  Int              @default(0)
+  enrolledAt   DateTime         @default(now())
+  completedAt  DateTime?
+
+  lessonCompletions LessonCompletion[]
+
+  @@unique([userId, courseId])
+}
+
+model LessonCompletion {
+  id           String     @id @default(uuid())
+  enrollmentId String
+  enrollment   Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  lessonId     String
+  lesson       Lesson     @relation(fields: [lessonId], references: [id])
+  completedAt  DateTime   @default(now())
+
+  @@unique([enrollmentId, lessonId])
+}
+
+model Quiz {
+  id       String @id @default(uuid())
+  courseId String
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title    String
+
+  questions QuizQuestion[]
+  attempts  QuizAttempt[]
+}
+
+model QuizQuestion {
+  id            String   @id @default(uuid())
+  quizId        String
+  quiz          Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  question      String
+  options       String[] // stored as text array
+  correctIndex  Int
+  order         Int
+}
+
+model QuizAttempt {
+  id        String   @id @default(uuid())
+  quizId    String
+  quiz      Quiz     @relation(fields: [quizId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  score     Int
+  total     Int
+  answers   Json
+  createdAt DateTime @default(now())
+}
+
+model Certificate {
+  id               String   @id @default(uuid())
+  userId           String
+  user             User     @relation(fields: [userId], references: [id])
+  courseId         String
+  course           Course   @relation(fields: [courseId], references: [id])
+  verificationCode String   @unique
+  issuedAt         DateTime @default(now())
+
+  @@unique([userId, courseId])
+}
+
+model Payment {
+  id            String          @id @default(uuid())
+  userId        String
+  user          User            @relation(fields: [userId], references: [id])
+  amount        Int
+  currency      String          @default("KES")
+  provider      PaymentProvider
+  providerRef   String?         // Stripe session id / M-Pesa checkout request id
+  status        PaymentStatus   @default(PENDING)
+  relatedCourseId String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+}
+
+model AIConversation {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  courseId  String?
+  messages  Json     // [{ role, content, timestamp }]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
